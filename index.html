@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pays d'amour 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="floating-heart" style="--delay: 0s; --x: 10%;">💖</div>
+        <div class="floating-heart" style="--delay: 2s; --x: 25%;">💕</div>
+        <div class="floating-heart" style="--delay: 4s; --x: 40%;">💗</div>
+        <div class="floating-heart" style="--delay: 1s; --x: 55%;">💓</div>
+        <div class="floating-heart" style="--delay: 3s; --x: 70%;">💖</div>
+        <div class="floating-heart" style="--delay: 5s; --x: 85%;">💕</div>
+    </div>
+
+    <header>
+        <h1>💕 Pays d'amour 💕</h1>
+        <p class="subtitle">Créez votre duo parfait</p>
+    </header>
+
+    <main class="container">
+        <!-- Section de sélection d'avatars -->
+        <section class="avatar-loader-section">
+            <div class="glass-card loader-card">
+                <h3>📁 Chargement des Avatars</h3>
+                <div class="loader-options">
+                    <div class="loader-method">
+                        <label>
+                            <input type="radio" name="loadMethod" value="auto" checked>
+                            <span>🔄 Liste prédéfinie</span>
+                        </label>
+                        <p class="method-desc">Utiliser les avatars par défaut</p>
+                    </div>
+                    <div class="loader-method">
+                        <label>
+                            <input type="radio" name="loadMethod" value="manual">
+                            <span>📂 Charger un dossier</span>
+                        </label>
+                        <p class="method-desc">Sélectionner vos propres fichiers .vrm</p>
+                    </div>
+                </div>
+                <div class="manual-loader" id="manualLoader" style="display: none;">
+                    <div class="folder-inputs">
+                        <div class="folder-input-group">
+                            <label>👨 Dossier Garçons:</label>
+                            <input type="file" id="boyFolderInput" webkitdirectory multiple accept=".vrm">
+                        </div>
+                        <div class="folder-input-group">
+                            <label>👩 Dossier Filles:</label>
+                            <input type="file" id="girlFolderInput" webkitdirectory multiple accept=".vrm">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profils -->
+        <div class="profiles-grid">
+            <!-- Profil Masculin -->
+            <section class="glass-card profile-card" id="maleProfile">
+                <div class="profile-header">
+                    <span class="profile-icon">👨</span>
+                    <h2>Profil Masculin</h2>
+                </div>
+
+                <div class="viewer-container" id="maleViewerContainer">
+                    <canvas id="maleCanvas"></canvas>
+                    <div class="loader-overlay" id="maleLoader">
+                        <div class="spinner"></div>
+                        <p>Chargement du modèle...</p>
+                    </div>
+                </div>
+
+                <div class="avatar-select-group">
+                    <label>🎭 Avatar:</label>
+                    <select id="maleAvatarSelect">
+                        <option value="">-- Choisir un avatar --</option>
+                    </select>
+                </div>
+
+                <!-- Contrôles VRMA -->
+                <div class="vrma-controls">
+                    <div class="vrma-row">
+                        <select id="maleVrmaSelect" class="vrma-select">
+                            <option value="">🎬 Animation...</option>
+                        </select>
+                        <span class="vrma-current" id="maleVrmaCurrent">Aucune</span>
+                    </div>
+                    <div class="vrma-buttons">
+                        <button class="btn-vrma btn-vrma-coucou" onclick="playCoucou('male')">👋 Coucou</button>
+                        <button class="btn-vrma btn-vrma-play" onclick="playVRMA('male')">▶️</button>
+                        <button class="btn-vrma btn-vrma-pause" onclick="pauseVRMA('male')">⏸️</button>
+                        <button class="btn-vrma btn-vrma-stop" onclick="stopVRMA('male')">⏹️</button>
+                    </div>
+                </div>
+
+                <div class="profile-form">
+                    <div class="input-group">
+                        <label>Prénom</label>
+                        <input type="text" id="maleFirstName" placeholder="Entrez le prénom">
+                    </div>
+                    <div class="input-group">
+                        <label>Nom</label>
+                        <input type="text" id="maleLastName" placeholder="Entrez le nom">
+                    </div>
+                </div>
+
+                <div class="xp-section">
+                    <div class="level-display">
+                        <span class="level-badge" id="maleLevelBadge">Niv. 1</span>
+                        <span class="xp-text" id="maleXpText">0 / 100 XP</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="maleProgressFill"></div>
+                    </div>
+                    <div class="xp-buttons">
+                        <button class="btn btn-xp" onclick="addXP('male', 10)">+10 XP</button>
+                        <button class="btn btn-xp" onclick="addXP('male', 50)">+50 XP</button>
+                        <button class="btn btn-reset" onclick="resetXP('male')">Reset</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-rotate" id="maleRotateBtn" onclick="toggleRotation('male')">
+                    🔄 Tourner
+                </button>
+                <div class="emotes-row">
+                    <button class="btn-emote" onclick="setEmotion('male', 'joy')">😂</button>
+                    <button class="btn-emote" onclick="setEmotion('male', 'angry')">😠</button>
+                    <button class="btn-emote" onclick="setEmotion('male', 'fun')">😮</button>
+                    <button class="btn-emote" onclick="setEmotion('male', 'neutral')">😐</button>
+                </div>
+            </section>
+
+            <!-- Profil Féminin -->
+            <section class="glass-card profile-card" id="femaleProfile">
+                <div class="profile-header">
+                    <span class="profile-icon">👩</span>
+                    <h2>Profil Féminin</h2>
+                </div>
+
+                <div class="viewer-container" id="femaleViewerContainer">
+                    <canvas id="femaleCanvas"></canvas>
+                    <div class="loader-overlay" id="femaleLoader">
+                        <div class="spinner"></div>
+                        <p>Chargement du modèle...</p>
+                    </div>
+                </div>
+
+                <div class="avatar-select-group">
+                    <label>🎭 Avatar:</label>
+                    <select id="femaleAvatarSelect">
+                        <option value="">-- Choisir un avatar --</option>
+                    </select>
+                </div>
+
+                <!-- Contrôles VRMA -->
+                <div class="vrma-controls">
+                    <div class="vrma-row">
+                        <select id="femaleVrmaSelect" class="vrma-select">
+                            <option value="">🎬 Animation...</option>
+                        </select>
+                        <span class="vrma-current" id="femaleVrmaCurrent">Aucune</span>
+                    </div>
+                    <div class="vrma-buttons">
+                        <button class="btn-vrma btn-vrma-coucou" onclick="playCoucou('female')">👋 Coucou</button>
+                        <button class="btn-vrma btn-vrma-play" onclick="playVRMA('female')">▶️</button>
+                        <button class="btn-vrma btn-vrma-pause" onclick="pauseVRMA('female')">⏸️</button>
+                        <button class="btn-vrma btn-vrma-stop" onclick="stopVRMA('female')">⏹️</button>
+                    </div>
+                </div>
+
+                <div class="profile-form">
+                    <div class="input-group">
+                        <label>Prénom</label>
+                        <input type="text" id="femaleFirstName" placeholder="Entrez le prénom">
+                    </div>
+                    <div class="input-group">
+                        <label>Nom</label>
+                        <input type="text" id="femaleLastName" placeholder="Entrez le nom">
+                    </div>
+                </div>
+
+                <div class="xp-section">
+                    <div class="level-display">
+                        <span class="level-badge" id="femaleLevelBadge">Niv. 1</span>
+                        <span class="xp-text" id="femaleXpText">0 / 100 XP</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="femaleProgressFill"></div>
+                    </div>
+                    <div class="xp-buttons">
+                        <button class="btn btn-xp" onclick="addXP('female', 10)">+10 XP</button>
+                        <button class="btn btn-xp" onclick="addXP('female', 50)">+50 XP</button>
+                        <button class="btn btn-reset" onclick="resetXP('female')">Reset</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-rotate" id="femaleRotateBtn" onclick="toggleRotation('female')">
+                    🔄 Tourner
+                </button>
+                <div class="emotes-row">
+                    <button class="btn-emote" onclick="setEmotion('female', 'joy')">😂</button>
+                    <button class="btn-emote" onclick="setEmotion('female', 'angry')">😠</button>
+                    <button class="btn-emote" onclick="setEmotion('female', 'fun')">😮</button>
+                    <button class="btn-emote" onclick="setEmotion('female', 'neutral')">😐</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Score d'amour -->
+        <section class="glass-card love-score-card">
+            <div class="love-header">
+                <span class="love-icon">💕</span>
+                <h2>Score d'Amour</h2>
+                <span class="love-icon">💕</span>
+            </div>
+            <div class="score-display">
+                <div class="score-circle">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="score-bg" cx="50" cy="50" r="45" />
+                        <circle class="score-fill" id="scoreCircle" cx="50" cy="50" r="45" />
+                    </svg>
+                    <span class="score-value" id="loveScore">0</span>
+                </div>
+            </div>
+            <p class="compatibility-text" id="compatibilityText">Choisissez vos avatars pour calculer la compatibilité
+            </p>
+            <div class="compatibility-details" id="compatibilityDetails"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>💖 Fait avec amour 💖</p>
+    </footer>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/",
+            "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.3.3/lib/three-vrm.module.min.js",
+            "@pixiv/three-vrm-animation": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm-animation@3.3.3/lib/three-vrm-animation.module.min.js"
+        }
+    }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
